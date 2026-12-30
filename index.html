@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Новорічний НМТ з англійської (Copy)</title>
+<meta name="claude:search" content="A New Year themed English mock exam in the Ukrainian NMT format: 6 tasks, 32 questions, 60 minutes, level B1+. The student reads texts, picks letters, watches a garland of 32 bulbs light up, then gets a score on the 100–200 scale with explanations in Ukrainian. Fir green page with tangerines. Also known as пробний НМТ, ЗНО, practice test, quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a211b);--ink:light-dark(#14251f,#eaf3ee);--soft:light-dark(#eaf3ed,#12332a);--line:light-dark(#b9cfc3,#2f5648);--mute:light-dark(#4c6158,#a9c2b7);--tang:#f58220;--on:#1f1204;--ok:light-dark(#0b6b48,#6fdca9);--bad:light-dark(#b3182f,#ff9aa6);--fir:#0e3b2f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05}h2{font-size:clamp(23px,3vw,32px)}h3{font-size:18px}p{margin:0 0 .9em}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input{font:inherit}button{min-height:46px;border-radius:999px;border:2px solid var(--line);background:none;color:inherit;padding:8px 22px;font-weight:600;cursor:pointer}
+.go{background:var(--tang);border-color:var(--tang);color:var(--on)}button:hover{border-color:var(--tang)}
+:focus-visible{outline:3px solid var(--tang);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#hero{background:var(--fir);color:#fff;overflow:hidden;position:relative}
+#hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;min-height:min(640px,88vh);align-items:center;padding-block:36px 0}#hero .w>div{padding-bottom:36px}
+#hero p{max-width:34em;margin-top:18px}#hero label{display:block;margin-top:14px}
+#hero input[type=text]{display:block;width:min(100%,320px);min-height:46px;margin-top:4px;padding:8px 16px;border-radius:12px;border:2px solid #6f9c8a;background:#092a22;color:#fff}
+.chk{display:flex!important;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--tang)}
+#hero .go{font-size:18px;min-height:54px;padding-inline:30px;margin-top:10px}
+#art{align-self:end;width:100%;height:auto;display:block;overflow:visible}
+.parts{background:var(--soft);padding-block:36px 44px}.parts ol{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:4px}
+.parts li{display:grid;grid-template-columns:7.2em minmax(0,1fr) 5.4em;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}.parts b+span{color:var(--mute)}.parts li span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:680px){#hero .w{grid-template-columns:minmax(0,1fr);padding-block:0}#hero .w>div{padding-top:8px}#art{order:-1;max-height:270px}.parts li{grid-template-columns:minmax(0,1fr) auto}.parts li span:nth-child(2){grid-row:2;grid-column:1/-1}}
+</style>
+<main id="start">
+<section id="hero"><div class="w"><div>
+<h1>Новорічний НМТ з англійської</h1>
+<p>32 завдання, 60 хвилин, рівень B1+. Структура така сама, як у демоваріанті НМТ-2026. За кожну відповідь на гірлянді загоряється лампочка.</p>
+<label for="nm">Ім’я (необов’язково, для результату)<input type="text" id="nm" autocomplete="off" maxlength="40"></label>
+<label class="chk" for="free"><input type="checkbox" id="free">Без обмеження часу</label>
+<button class="go" id="go">Почати тест</button></div>
+<svg id="art" viewBox="0 0 600 520" role="img" aria-label="Мандарини на ялинових гілках під снігом"></svg></div></section>
+<section class="parts"><div class="w"><h2>Що всередині</h2><ol id="parts"></ol></div></section>
+</main>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--fir);color:#fff}
+#bar .t{display:flex;align-items:center;gap:14px;padding-top:8px}#clock{font:700 24px Unbounded,sans-serif;font-variant-numeric:tabular-nums}#clock.low{color:#ffb26b}
+#cnt{flex:1;color:#cfe3da;font-size:15px}#bar .go{min-height:44px;padding:6px 18px}
+#gar{display:flex;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+#gar button{flex:1 0 34px;min-height:58px;padding:0;border:0;border-radius:8px;background:none;color:#fff;position:relative;font-size:13px}
+#gar button::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;border-bottom:2px solid #6f9c8a;border-radius:0 0 50% 50%}
+#gar i{position:absolute;left:50%;top:13px;width:27px;height:38px;margin-left:-13.5px;border-radius:46% 46% 50% 50%/34% 34% 66% 66%;background:#1d5545;display:grid;place-items:center;font-style:normal;font-weight:700}
+#gar i::before{content:"";position:absolute;top:-4px;width:11px;height:6px;border-radius:2px;background:#9dbcaf}
+#gar .on i{background:var(--c);color:#1f1204;box-shadow:0 0 12px var(--c)}#gar .cur{background:#ffffff1f}
+#gar .ok i{background:#ffd257;color:#1f1204;box-shadow:0 0 12px #ffd257}#gar .no i{background:#7d1426;color:#fff;text-decoration:line-through}
+#task{padding-block:30px 60px}.ins{color:var(--mute);max-width:46em;margin:8px 0 24px}
+.two{display:grid;gap:36px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.two>.st{position:sticky;top:140px}
+.txt{max-width:66ch}.txt h3,.q h3{margin-bottom:10px}
+.q{border:0;margin:0;padding:18px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0;padding-top:0}.q legend{float:left;width:100%;font-weight:600;margin-bottom:10px}.q legend+*{clear:both}
+.ch{display:flex;flex-wrap:wrap;gap:6px}.ch label,.op label{cursor:pointer;position:relative}
+.ch input,.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ch span{display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--line);border-radius:12px;font-weight:700}
+.ch .used span{opacity:.5}
+.op{display:grid;gap:6px}.op.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.op span{display:flex;gap:10px;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:12px}
+input:checked+span{background:var(--tang);border-color:var(--tang);color:var(--on);opacity:1!important}input:focus-visible+span{outline:3px solid var(--tang);outline-offset:3px}
+label:hover span{border-color:var(--tang)}
+.box{background:var(--soft);border-radius:18px;padding:20px 22px}.box ul{list-style:none;margin:12px 0 0;padding:0}.box li{display:flex;gap:12px;padding:5px 0}.box li b{width:1.2em;color:var(--ok)}
+.pick{min-height:26px;font-size:15px;color:var(--mute);margin-top:8px}.clr{min-height:32px;padding:2px 12px;font-size:14px;margin-left:8px;border-width:1px}
+.gap{border-bottom:2px solid var(--tang);padding:0 6px;font-weight:600}
+.nav{display:flex;gap:12px;justify-content:space-between;margin-top:36px;flex-wrap:wrap}
+dialog{border:0;border-radius:22px;padding:28px;max-width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#04150fcc}dialog div{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}dialog p{margin:12px 0 0}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:24px}.two>.st{position:static}.two>.first{order:-1}}
+</style>
+<div id="test" hidden>
+<div id="bar"><div class="w"><div class="t"><span id="clock" role="timer"></span><span id="cnt"></span><button class="go" id="fin">Завершити</button></div><div id="gar"></div></div></div>
+<section id="res" hidden></section>
+<main id="task" class="w" tabindex="-1" style="outline:0"></main>
+</div>
+<dialog id="dlg"><h3 id="dh"></h3><p id="dp"></p><div><button class="go" id="dy"></button><button id="dn">Повернутися</button></div></dialog>
+
+<style>
+#res{background:var(--fir);color:#fff;padding-block:34px 44px}#res .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.sc{font:700 clamp(72px,13vw,150px)/1 Unbounded,sans-serif;color:var(--tang)}.bars{display:grid;gap:12px}.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:12px;align-items:center}.bars u{height:16px;border-radius:9px;background:#1d5545;overflow:hidden}.bars u i{display:block;height:100%;background:var(--tang)}.bars b{text-align:right}
+#res .r{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}#res button:not(.go){border-color:#6f9c8a}#res small{display:block;font-size:14px;color:#cfe3da;margin-top:14px;max-width:52em}
+.ex{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:16px}.ex b{color:var(--ok)}.ex.n b:first-child{color:var(--bad)}
+.after{border-top:2px solid var(--line);margin-top:48px;padding-top:32px}.voc{columns:3 260px;column-gap:36px;margin:18px 0 40px;padding:0;list-style:none}.voc li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--line)}.voc span{color:var(--mute)}.talk{max-width:66ch;padding-left:1.2em}.talk li{padding:4px 0}
+@media(max-width:760px){#res .g{grid-template-columns:minmax(0,1fr);gap:24px}.bars div{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.6em}}
+</style>
+<script>{
+const T=[
+{n:'Reading. Task 1',ua:'Добери заголовок до короткого тексту',min:7,ins:'Read the texts below. Match choices (A–H) to (1–5). There are three choices you do not need to use.',k:'match',from:1,title:'Choices',
+opts:['A swim that wakes you up','Why the first guest matters','Hoping for a year full of journeys','A meal that lasts until morning','Eating against the clock','Broken dishes, strong friendships','Saving money on decorations','A sound that clears the mind'],
+q:[['','In Spain, people get twelve grapes ready before midnight. As the clock strikes, they have to swallow one with every stroke, and each grape is supposed to bring luck for one month. It is harder than it sounds, so many shops sell small tins of grapes without skin or seeds.','E','Дванадцять виноградин треба з’їсти, поки б’є годинник: one with every stroke. Тобто їдять «наввипередки з часом».'],
+['','Danes keep their old plates all year instead of throwing them away. On New Year’s Eve, they smash them against the doors of people they like. If you find a big pile of pieces outside your house the next morning, don’t be angry: it means that a lot of people care about you.','F','Smash = розбивати. Велика купа уламків означає, що тебе люблять багато людей.'],
+['','Just before midnight on 31 December, Buddhist temples all over Japan start ringing their huge bells. They are rung 108 times, once for each of the human desires that cause suffering. People believe that by listening to them, they can enter the new year with a calm heart and fresh thoughts.','H','Bells are rung → sound. Calm heart and fresh thoughts → clears the mind.'],
+['','If you see somebody running round the block with an empty suitcase at midnight in Colombia, they are not late for a plane. According to the tradition, this short walk with your luggage will help you to see new countries in the next twelve months. Some people even take their passport with them.','C','Порожня валіза має допомогти to see new countries, тобто це надія на рік подорожей.'],
+['','In Scotland, it is important who enters your home first after midnight. Traditionally, it should be a tall, dark-haired man carrying a piece of coal, some bread or a drink. He is believed to bring good luck to the family, so some people ask a suitable friend to wait outside until twelve o’clock.','B','Who enters your home first = the first guest. Від нього залежить удача родини.']]},
+{n:'Reading. Task 2',ua:'Прочитай історію, вибери одну відповідь із чотирьох',min:12,ins:'Read the text below. For questions (6–10) choose the correct answer (A, B, C or D).',k:'mc',from:6,title:'The Night the Lights Went Out',
+text:['Last year I was absolutely sure that I would have the perfect New Year’s Eve. My best friend Solomiia was organising a party, I had bought a silver dress, and I had been counting the days since the beginning of December. Then, on 30 December, my mum announced that we were spending the holiday at my grandmother’s house in the Carpathians. “Granny has been on her own all autumn,” she said. “It’s not up for discussion.” I didn’t shout. I just went to my room and closed the door rather loudly.',
+'The journey did not improve my mood. It had been snowing since morning, the bus was late, and I had fallen out with Solomiia over the phone because she thought I hadn’t even tried to persuade my parents. By the time we arrived, I had decided to stay in the guest room with my phone until the holidays were over.',
+'My plan lasted for about two hours. At eight o’clock, while my dad was decorating the tree, all the lights went out. The wind had brought a tree down on the power line, and a neighbour told us that nobody would be able to repair it before morning. My phone battery was at four per cent. “Well,” said Granny calmly, lighting a candle, “now we’ll have a proper New Year.”',
+'She turned out to be right. We cooked the rest of the dinner on the old wood stove, and she let me make the poppy seed cake myself, although she had never trusted anyone else with it before. While the cake was in the oven, she told me about New Year’s Eve in 1974, when she had walked eight kilometres through the snow to dance with a boy she hardly knew. The boy was my grandfather. I had always believed there was a huge generation gap between us, but as I listened, I realised that at seventeen she had been just as stubborn as I was.',
+'At midnight there was no countdown on TV and there were no fireworks. We went outside, and there were more stars than I had ever seen in the city. The neighbours came out with candles too, someone started singing, and soon the whole street had joined in, including me, a person who never sings in public.',
+'In the morning the electricity came back, and so did my messages. There were eleven from Solomiia. The party, she wrote, had been a disaster: half the guests had stayed at home because of the snow, and she had spent the evening washing up. She was sorry about our argument. I rang her at once and we talked for an hour.',
+'This year nobody had to persuade me. My bag is already packed, and there are two train tickets on my desk. The second one is Solomiia’s. I have only warned her about one thing: at Granny’s, phones go into a basket by the door, whether there is electricity or not.'],
+q:[['Why was the narrator upset on 30 December?',['Her friend had cancelled the party.','She had to change her plans for the holiday.','Her grandmother had fallen ill.','She couldn’t afford the dress she wanted.'],'B','Вона чекала на вечірку, а мама повідомила, що свято буде в бабусі: we were spending the holiday at my grandmother’s house.'],
+['What caused the argument with Solomiia?',['The narrator had arrived too late.','The narrator had lied to her.','Solomiia felt the narrator had given in too easily.','Solomiia had invited somebody else.'],'C','She thought I hadn’t even tried to persuade my parents. Give in = здатися, поступитися.'],
+['What did the narrator discover while cooking with her grandmother?',['Her grandmother had never liked parties.','Her grandfather had been a professional dancer.','The recipe for the cake was easy to follow.','She and her grandmother had something in common.'],'D','At seventeen she had been just as stubborn as I was: обидві вперті, тож мають спільну рису.'],
+['Why did Solomiia describe her party as a disaster?',['Fewer people came than she had expected.','The electricity went off in the city.','The neighbours complained about the noise.','She had a fight with one of the guests.'],'A','Half the guests had stayed at home because of the snow. Світло зникло в селі, а не в місті, тому B не підходить.'],
+['What can we learn about the narrator from the last paragraph?',['Her parents are making her go to the village again.','She would rather celebrate in the city this year.','She has bought her grandmother a phone.','She wants to share the experience with her friend.'],'D','Nobody had to persuade me + другий квиток для Соломії. Вона їде охоче й бере подругу.']]},
+{n:'Reading. Task 3',ua:'Добери твердження до оголошень',min:11,ins:'Read the texts below. Match choices (A–H) to (11–16). There are two choices you do not need to use.',k:'match',from:11,title:'Which event…',
+opts:['is free for children under twelve','raises money for a good cause','lets you keep what you have made','will return your money in certain conditions','costs less if you come early in the day','gives prizes to the best participants','asks visitors to share a piece of family history','goes on all night'],
+q:[['Winter Wonder Ice Rink','Skate under the open sky in the centre of town! The rink is open daily from 10 a.m. to 9 p.m., and skates are included in the price. If you want to pay less, choose one of the morning sessions, as tickets go up after 2 p.m. Children under twelve must wear a helmet, which you can borrow at the entrance. There is hot tea in the café.','E','Tickets go up after 2 p.m. → зранку дешевше. Пастка: children under twelve must wear a helmet, але про безкоштовний вхід не сказано.'],
+['Angels and Stars','Have you ever wanted to make traditional decorations with your own hands? An experienced craftswoman will show you how to turn straw and paper into angels and stars. No talent is needed, and all the materials are provided. When the workshop is over, everything on your table goes home with you. Book early, as there are only ten places.','C','Everything on your table goes home with you = можеш забрати зроблене.'],
+['The Tree Remembers','This exhibition shows New Year decorations from the 1930s to the 1980s: glass astronauts, paper chains and cotton-wool snowmen. Most of them were borrowed from local people, and the collection is still growing. If there is an old decoration in your cupboard, bring it along and tell us who it belonged to. We will put your story next to it.','G','Bring it along and tell us who it belonged to → поділитися сімейною історією.'],
+['Sing the Year Out','The Town Choir invites you to its New Year concert on 29 December. You can sit and listen, or you can join us on stage: open rehearsals take place every Wednesday evening, and no experience is needed. Tickets cost 150 hryvnias, and every hryvnia will go to the local animal shelter, which needs a warm building for its forty dogs.','B','Every hryvnia will go to the local animal shelter. A good cause = добра справа.'],
+['Pyjama Film Marathon','Put on your warmest pyjamas and come to the Star Cinema on 30 December. Doors open at 8 p.m., the first of six classic winter comedies starts at half past eight, and the last one finishes just in time for breakfast, which is included. Pillows and popcorn are provided. Please leave your phones at the entrance: we promise you won’t miss them.','H','З 20:00 і до сніданку, тобто всю ніч.'],
+['Snowy Peak Weekend','Never tried skiing or snowboarding? Spend the first weekend of January in the mountains with our friendly instructors. The package includes two days of lessons, equipment and a room in a wooden house. You must be over sixteen or come with an adult. Worried about the weather? If there isn’t enough snow, you will get back everything you have paid.','D','If there isn’t enough snow, you will get back everything you have paid. Умова + повернення грошей.']]},
+{n:'Reading. Task 4',ua:'Встав частини речень у текст',min:12,ins:'Read the text below. Choose from (A–H) the one which best fits each space (17–22). There are two choices you do not need to use.',k:'gapped',from:17,title:'A Promise as Old as Babylon',
+text:['Every January, millions of people promise to exercise more, learn a language or spend less time on their phones. The habit feels modern, {17}. About 4,000 years ago, the ancient Babylonians celebrated the new year in spring, {18}. During the festival, they promised their gods to pay their debts and {19}. If they kept their word, they believed, the gods would be kind to them for the next twelve months.',
+'The date we know came later. In 46 BC, Julius Caesar introduced a new calendar, {20}. The month was named after Janus, a Roman god with two faces, one looking back at the past and the other looking towards the future. It is hard to imagine a better symbol for a night when we think about what we have done and what we would like to change.',
+'Unfortunately, good intentions are not always enough. Many people give up within weeks, often {21}. “Get fit” sounds inspiring, but “walk to school three times a week” is much easier to follow. How you word your goal matters as well. A large Swedish study published in 2020 found that people who decided to start doing something were more successful than those {22}. So instead of giving up sweets this year, you could promise to eat a tangerine every day. January is the perfect month to begin.'],
+opts:['when farmers planted their crops','which began on the first of January','who tried to stop doing something','because their goals are too general','but it is actually very old','return everything they had borrowed','although nobody has ever seen it','so that their friends could join them'],
+q:[['','','E','Контраст: feels modern, but… very old. Далі йде доказ: about 4,000 years ago.'],['','','A','In spring, when… уточнює пору року. Навесні саджають урожай.'],['','','F','Паралельні інфінітиви: promised to pay… and return…'],['','','B','Which стосується слова calendar, а далі The month was named after Janus, тобто January.'],['','','D','Приклад після пропуску пояснює: «Get fit» надто загальна мета, а конкретну виконати легше.'],['','','C','Those who… = ті, хто. Порівнюються start doing і stop doing.']]},
+{n:'Use of English. Task 5',ua:'Лексика: сталі вирази, фразові дієслова, словотвір',min:9,ins:'Read the text below. For questions (23–27) choose the correct answer (A, B, C or D).',k:'cloze',from:23,title:'The Thirtieth of December',
+text:['For the past nine years, Max and his old classmates have had one rule: wherever they are, they meet on 30 December. “We go back a long {23},” says Max, who is now 26. “We met in primary school, and we have supported one another through thick and {24}.”',
+'Today the friends live in five different cities. They {25} in touch online all year round, but everybody agrees that a video call cannot replace a real conversation. That is why nobody misses the meeting without a very good reason.',
+'Of course, it has not always been easy. Two years ago, Max fell {26} with his friend Ivan over money, and they did not speak for months. It was the December meeting that helped them to make up. “We sat in the kitchen, had a heart-to-heart and ended up laughing,” Ivan remembers.',
+'The evening itself is simple. There is a big pot of soup, a lot of tangerines and some terrible karaoke. Expensive presents are against the rules. Instead, everyone brings something they have made themselves, and at the end of the night the group votes for the most {27} gift. Last year the winner was a calendar with nine years of embarrassing photos.'],
+q:[['',['time','way','road','age'],'B','Go back a long way = давно знати одне одного.'],['',['heavy','wide','thin','short'],'C','Through thick and thin = і в горі, і в радості.'],['',['hold','do','take','keep'],'D','Keep in touch = підтримувати зв’язок.'],['',['out','down','off','over'],'A','Fall out with sb = посваритися. Далі підказка: make up = помиритися.'],['',['imagine','imagination','imaginative','imaginary'],'C','Перед gift потрібен прикметник. Imaginative = винахідливий, imaginary = уявний.']]},
+{n:'Use of English. Task 6',ua:'Граматика: часи, пасив, умовні речення, непряма мова',min:9,ins:'Read the text below. For questions (28–32) choose the correct answer (A, B, C or D).',k:'cloze',from:28,title:'The Biggest Snowman in Town',
+text:['If you walk through the main square this week, you will notice something unusual. A seven-metre snowman {28} there by local students at the moment, and it should be ready before midnight on 31 December.',
+'The idea came from Ostap, a sixteen-year-old student who {29} snow sculptures since he was eight. In November he wrote to the mayor and explained his plan. She liked it, but she asked him {30} enough volunteers for such a big project. Ostap only had three friends and one shovel, so he posted a short video and hoped for the best.',
+'More than two hundred people came on the first day. Some brought tools, others brought hot tea, and one pensioner arrived with a carrot that was almost a metre long. “If somebody {31} me about this a month ago, I wouldn’t have believed it,” Ostap says.',
+'There is only one problem left. “I wish the weather forecast {32} better,” he laughs. “They are promising rain on 2 January. But that’s all right. We’ll have two days to take photos, and next year we’ll build an even bigger one.”'],
+q:[['',['builds','is building','is being built','has built'],'C','At the moment + by students → Present Continuous Passive: is being built.'],['',['makes','made','is making','has been making'],'D','Since he was eight → дія почалася в минулому й триває: Present Perfect Continuous.'],['',['whether he had','had he','did he have','that he had'],'A','Непряме питання: whether + прямий порядок слів + зсув часу.'],['',['told','had told','would tell','has told'],'B','Third Conditional: If + Past Perfect, would(n’t) have + V3. Підказка: a month ago.'],['',['is','were','will be','has been'],'B','I wish + Past Simple = шкода, що зараз не так. Forecast were/was better.']]}];
+const V=['stubborn|впертий','fall out with|посваритися з','make up|помиритися','give in|поступитися','persuade|переконати','generation gap|конфлікт поколінь','go back a long way|давно знати одне одного','through thick and thin|і в горі, і в радості','have a heart-to-heart|щиро поговорити','keep in touch|бути на зв’язку','keep your word|дотримати слова','debt|борг','borrow|позичити (в когось)','smash|розбити вщент','luggage|багаж','a good cause|добра справа','rehearsal|репетиція','decoration|прикраса','volunteer|волонтер','imaginative|винахідливий'];
+const SC=[100,109,118,125,131,134,137,140,143,145,147,148,149,150,151,152,153,155,157,159,162,166,169,173,179,185,191,200];
+const L='ABCDEFGH',$=i=>document.getElementById(i),KEY='ny-nmt-1',DUR=3600;
+const Q={};T.forEach((t,ti)=>t.q.forEach((q,i)=>Q[t.from+i]={t:ti,q,a:q[2],ex:q[3]}));
+const CO=['#ff9a3c','#ffd257','#ff8b8b','#f4f7ff'];
+let S={p:'start',t:0,a:{},end:0,free:false,nm:'',left:DUR},tick=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const score=()=>Object.keys(Q).filter(n=>S.a[n]===Q[n].a).length;
+const optsOf=n=>T[Q[n].t].opts||Q[n].q[1];
+const mm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+$('parts').innerHTML=T.map(t=>`<li><b>${t.n.replace(/.*\. /,'')}</b><span>${t.ua}</span><span>≈ ${t.min} хв</span></li>`).join('');
+
+{ // illustration
+ let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+ const br=(x,y,ang,len,c1,c2)=>{let o='',px=x,py=y,a=ang;const n=Math.round(len/7);let d=`M${x} ${y}`;
+  for(let i=0;i<n;i++){a+=.012;px+=Math.cos(a)*7;py+=Math.sin(a)*7;d+=`L${px.toFixed(1)} ${py.toFixed(1)}`;const l=(1-i/n*.6)*46;
+   for(const s of[-1,1]){const b=a+s*(.72+R()*.25);o+=`<path d="M${px.toFixed(1)} ${py.toFixed(1)}l${(Math.cos(b)*l).toFixed(1)} ${(Math.sin(b)*l).toFixed(1)}" stroke="${s<0?c1:c2}"/>`}}
+  return `<g stroke-width="4.5" stroke-linecap="round" fill="none">${o}<path d="${d}" stroke="#6b4a2c" stroke-width="7"/></g>`};
+ const tan=(x,y,s,leaf)=>{let dots='';for(let i=0;i<34;i++){const a=R()*6.28,q=Math.sqrt(R())*88;dots+=`<circle cx="${(Math.cos(a)*q).toFixed(1)}" cy="${(Math.sin(a)*q*.9).toFixed(1)}" r="1.7"/>`}
+  return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="14" cy="88" rx="104" ry="20" fill="#05201a" opacity=".55"/><ellipse rx="102" ry="92" fill="url(#o)"/><path d="M-84 52A102 92 0 0 0 102 0C92 52 6 84-84 52Z" fill="#c94f08" opacity=".55"/><g fill="#a84208" opacity=".45">${dots}</g><ellipse cx="-42" cy="-46" rx="24" ry="13" transform="rotate(-32 -42 -46)" fill="#ffe0a8" opacity=".8"/><path d="M-12-76q12-9 24 0q-4 12-12 12t-12-12" fill="#3f6b2c"/>${leaf?'<path d="M2-78C18-134 82-142 122-116C98-78 48-62 2-78Z" fill="#4f9a45"/><path d="M2-78C48-92 86-106 122-116C98-78 48-62 2-78Z" fill="#2f7436"/>':''}</g>`};
+ let sn='';for(let i=0;i<46;i++)sn+=`<circle cx="${(R()*600).toFixed()}" cy="${(R()*430).toFixed()}" r="${(1.5+R()*3.6).toFixed(1)}" opacity="${(.35+R()*.6).toFixed(2)}"/>`;
+ $('art').innerHTML=`<defs><radialGradient id="o" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ee6c0c"/></radialGradient></defs>
+ ${br(640,60,2.75,560,'#1c6650','#15543f')}${br(-30,330,-.42,600,'#2a8062','#1b6149')}${br(620,420,3.02,620,'#3a9672','#22705a')}
+ <path d="M-70 522C-10 440 170 446 310 424S600 390 1500 440V522Z" fill="#dcebf0"/><path d="M-40 522C60 446 230 474 360 452S620 430 1500 466V522Z" fill="#fff"/>
+ ${tan(420,330,.98,true)}${tan(205,356,.86,false)}${tan(312,402,.8,true)}<g fill="#fff">${sn}</g>`;
+}
+
+const gar=()=>{$('gar').innerHTML=Object.keys(Q).map(n=>{const a=S.a[n],d=S.p==='done';
+ return `<button data-n="${n}" class="${d?(a===Q[n].a?'ok':'no'):a?'on':''} ${Q[n].t===S.t?'cur':''}" style="--c:${CO[n%4]}" aria-label="Завдання ${n}${d?(a===Q[n].a?', правильно':', неправильно'):a?', відповідь '+a:', без відповіді'}"><i>${n}</i></button>`}).join('');
+ $('cnt').textContent=S.p==='done'?`${score()} з 32 правильно`:`${Object.keys(S.a).length} з 32`};
+const seeCur=()=>{const g=$('gar'),b=g.querySelector('.cur');if(b)g.scrollLeft=b.offsetLeft-g.offsetLeft-20};
+const clock=()=>{const c=$('clock');if(S.p==='done'){c.textContent='Готово';return}
+ if(S.free){c.textContent='Без таймера';c.style.fontSize='15px';return}
+ c.style.fontSize='';const s=Math.max(0,Math.ceil((S.end-Date.now())/1000));c.textContent=mm(s);c.classList.toggle('low',s<=600);if(!s)finish()};
+
+const chips=(n,k)=>{const o=optsOf(n),d=S.p==='done';
+ const inp=(l,b)=>`<label data-l="${l}"><input type="radio" id="q${n}${l}" name="q${n}" value="${l}" ${S.a[n]===l?'checked':''} ${d?'disabled':''} aria-label="${n}: ${l}${k?'':', '+esc(o[L.indexOf(l)])}">${b}</label>`;
+ return k?`<div class="op ${k}">${o.map((x,i)=>inp(L[i],`<span><b>${L[i]}</b>${x}</span>`)).join('')}</div><div class="pick" data-p="${n}"></div>`
+ :`<div class="ch">${o.map((x,i)=>inp(L[i],`<span>${L[i]}</span>`)).join('')}</div><div class="pick" data-p="${n}"></div>`};
+const expl=n=>{if(S.p!=='done')return'';const a=S.a[n],ok=a===Q[n].a,t=optsOf(n);
+ return `<div class="ex ${ok?'':'n'}"><b>${ok?'Правильно':a?'Твоя відповідь: '+a:'Без відповіді'}</b>${ok?'. ':`. Правильно: <b>${Q[n].a}</b> (${t[L.indexOf(Q[n].a)]}). `}${Q[n].ex}</div>`};
+const fill=()=>{const t=T[S.t];t.q.forEach((q,i)=>{const n=t.from+i,a=S.a[n],p=document.querySelector(`[data-p="${n}"]`),x=a&&optsOf(n)[L.indexOf(a)];
+  p.innerHTML=a&&S.p!=='done'?`${t.opts?esc(x):''}<button class="clr" data-c="${n}">Зняти відповідь</button>`:t.opts&&a?esc(x):'';
+  const g=document.querySelector(`[data-g="${n}"]`);if(g)g.textContent=a?`(${n}) ${x}`:`(${n}) ______`});
+ if(t.opts){const u=Object.fromEntries(t.q.map((q,i)=>[S.a[t.from+i],t.from+i]));document.querySelectorAll('.ch label').forEach(l=>{const i=l.firstElementChild;l.classList.toggle('used',!!u[l.dataset.l]&&!i.checked)})}};
+const list=t=>`<div class="box"><h3>${t.title}</h3><ul>${t.opts.map((o,i)=>`<li><b>${L[i]}</b><span>${o}</span></li>`).join('')}</ul></div>`;
+const body=t=>`<article class="txt" lang="en"><h3>${t.title}</h3>${t.text.map(p=>`<p>${p.replace(/\{(\d+)\}/g,(m,n)=>`<span class="gap" data-g="${n}"></span>`)}</p>`).join('')}</article>`;
+const task=()=>{const t=T[S.t],num=i=>t.from+i;let h;
+ if(t.k==='match')h=`<div class="two"><div lang="en">${t.q.map((q,i)=>`<fieldset class="q" id="n${num(i)}"><legend>${num(i)}${q[0]?'. '+q[0]:''}</legend><p>${q[1]}</p>${chips(num(i))}${expl(num(i))}</fieldset>`).join('')}</div><div class="st first" lang="en">${list(t)}</div></div>`;
+ else if(t.k==='mc')h=`<div class="two">${body(t)}<div lang="en">${t.q.map((q,i)=>`<fieldset class="q" id="n${num(i)}"><legend>${num(i)}. ${q[0]}</legend>${chips(num(i),'c1')}${expl(num(i))}</fieldset>`).join('')}</div></div>`;
+ else h=`<div class="two">${body(t).replace('class="txt"','class="txt st"')}<div lang="en">${t.opts?`<div style="margin-bottom:22px">${list({...t,title:'Choices'})}</div>`:''}${t.q.map((q,i)=>`<fieldset class="q" id="n${num(i)}"><legend>${num(i)}</legend>${chips(num(i),t.opts?'':'c2')}${expl(num(i))}</fieldset>`).join('')}</div></div>`;
+ $('task').innerHTML=`<h2>${t.n}</h2><p class="ins" lang="en">${t.ins}</p>${h}<div class="nav">${S.t?'<button data-m="-1">Попередній блок</button>':'<span></span>'}${S.t<5?'<button class="go" data-m="1">Наступний блок</button>':S.p==='done'?'':'<button class="go" data-m="f">Завершити тест</button>'}</div>`
+ +(S.p==='done'?`<section class="after"><h2>Слова з тесту</h2><ul class="voc">${V.map(v=>{const[a,b]=v.split('|');return`<li><b>${a}</b><br><span>${b}</span></li>`}).join('')}</ul><h2>Поговорімо</h2><ol class="talk" lang="en"><li>Would you enjoy a New Year’s Eve without phones? Why or why not?</li><li>Which tradition from Task 1 would you like to try?</li><li>Tell the story of your most unusual New Year’s Eve.</li><li>What will you start doing in the new year, and what might stop you?</li></ol></section>`:'');
+ fill();gar();seeCur()};
+const result=()=>{const r=$('res');r.hidden=S.p!=='done';if(r.hidden)return;const s=score();
+ r.innerHTML=`<div class="w"><div class="g"><div><h2 id="rn"></h2><div class="sc">${s}</div><p>з 32 балів. ${s<5?'Поріг НМТ становить 5 балів, тож цього разу тест не складено.':`За шкалою 100–200 це <b>${SC[s-5]}</b>.`}</p></div><div class="bars">${T.map((t,i)=>{const c=t.q.filter((q,j)=>S.a[t.from+j]===q[2]).length;return`<div><span>${t.n.replace('Use of English','English')}</span><u><i style="width:${c/t.q.length*100}%"></i></u><b>${c}/${t.q.length}</b></div>`}).join('')}</div></div>
+ <div class="r"><button class="go" id="cp">Скопіювати результат</button><button id="again">Пройти ще раз</button></div><small>Бал за шкалою пораховано за таблицею НМТ-2026. Це тренувальний тест, тому справжній результат може відрізнятися. Розбір кожного завдання нижче, помилки позначені на гірлянді.</small></div>`;
+ $('rn').textContent=S.nm?S.nm+', ось твій результат':'Твій результат';
+ $('cp').onclick=async()=>{const w=Object.keys(Q).filter(n=>S.a[n]!==Q[n].a);const x=`Новорічний НМТ з англійської${S.nm?', '+S.nm:''}\nБали: ${s}/32${s<5?'':`, за шкалою 100–200: ${SC[s-5]}`}\nЧас: ${S.free?'без таймера':mm(DUR-S.left)}\nПомилки: ${w.length?w.map(n=>`${n} (${S.a[n]||'–'}, треба ${Q[n].a})`).join(', '):'немає'}`;
+  try{await navigator.clipboard.writeText(x);$('cp').textContent='Скопійовано'}catch(e){$('cp').textContent='Не вдалося скопіювати'}};
+ $('again').onclick=()=>ask('Почати спочатку?','Поточні відповіді й результат буде стерто.','Почати спочатку',()=>{S={p:'start',t:0,a:{},end:0,free:S.free,nm:S.nm,left:DUR};show();scrollTo(0,0)})};
+const show=()=>{const st=S.p==='start';$('start').hidden=!st;$('test').hidden=st;$('fin').hidden=S.p==='done';clearInterval(tick);
+ $('nm').value=S.nm;$('free').checked=S.free;if(!st){result();task();clock();if(S.p==='test')tick=setInterval(clock,500)}save()};
+const finish=()=>{if(S.p!=='test')return;S.left=S.free?0:Math.max(0,Math.round((S.end-Date.now())/1000));S.p='done';S.t=0;if($('dlg').open)$('dlg').close();show();scrollTo(0,0)};
+let yes=null;const ask=(h,p,b,f)=>{$('dh').textContent=h;$('dp').textContent=p;$('dy').textContent=b;yes=f;$('dlg').showModal()};
+$('dy').onclick=()=>{$('dlg').close();yes&&yes()};$('dn').onclick=()=>$('dlg').close();
+const askFin=()=>{const e=32-Object.keys(S.a).length;ask('Завершити тест?',e?`Без відповіді: ${e}. На НМТ за помилку бали не знімають, тож краще спробувати вгадати.`:'Відповіді є на всі завдання. Після завершення змінити їх не можна.','Завершити',finish)};
+$('fin').onclick=askFin;
+$('go').onclick=()=>{S.nm=$('nm').value.trim();S.free=$('free').checked;S.p='test';S.t=0;S.a={};S.end=Date.now()+DUR*1000;show();scrollTo(0,0)};
+$('nm').oninput=e=>{S.nm=e.target.value;save()};$('free').onchange=e=>{S.free=e.target.checked;save()};
+const jump=(t,n)=>{S.t=t;save();task();const y=n?$('n'+n).getBoundingClientRect().top+scrollY-150:$('task').getBoundingClientRect().top+scrollY-120;scrollTo(0,Math.max(0,y));if(!n)$('task').focus({preventScroll:true})};
+$('gar').onclick=e=>{const b=e.target.closest('button');if(b)jump(Q[b.dataset.n].t,b.dataset.n)};
+$('task').onchange=e=>{const n=e.target.name?.slice(1);if(!Q[n]||S.p!=='test')return;S.a[n]=e.target.value;save();fill();const g=$('gar'),x=g.scrollLeft;gar();g.scrollLeft=x};
+$('task').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c){const n=b.dataset.c;delete S.a[n];document.querySelectorAll(`[name=q${n}]`).forEach(i=>i.checked=false);save();fill();const g=$('gar'),x=g.scrollLeft;gar();g.scrollLeft=x}
+ else if(b.dataset.m==='f')askFin();else if(b.dataset.m)jump(S.t+ +b.dataset.m)};
+const boot=d=>{let o=d&&d.p?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.p&&o.a)S={...S,...o};show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}</script></body></html>
